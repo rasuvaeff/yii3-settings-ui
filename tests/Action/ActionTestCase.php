@@ -31,7 +31,7 @@ use Testo\Lifecycle\BeforeTest;
 use Yiisoft\Auth\IdentityInterface;
 use Yiisoft\Auth\IdentityRepositoryInterface;
 use Yiisoft\Router\CurrentRoute;
-use Yiisoft\Router\Route;
+use Yiisoft\Router\Route\Get;
 use Yiisoft\Router\UrlGeneratorInterface;
 use Yiisoft\User\CurrentUser;
 
@@ -212,7 +212,7 @@ abstract class ActionTestCase
     protected function currentRoute(array $arguments = []): CurrentRoute
     {
         $currentRoute = new CurrentRoute();
-        $currentRoute->setRouteWithArguments(Route::get('/admin/settings/{key}/edit'), $arguments);
+        $currentRoute->setRouteWithArguments(new Get('/admin/settings/{key}/edit'), $arguments);
 
         return $currentRoute;
     }

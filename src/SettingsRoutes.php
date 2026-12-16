@@ -10,6 +10,8 @@ use Rasuvaeff\Yii3SettingsUi\Yii\Reset\Action as ResetAction;
 use Rasuvaeff\Yii3SettingsUi\Yii\Update\Action as UpdateAction;
 use Yiisoft\Request\Body\RequestBodyParser;
 use Yiisoft\Router\Route;
+use Yiisoft\Router\Route\Get;
+use Yiisoft\Router\Route\Post;
 
 /**
  * Builds the four settings routes.
@@ -66,25 +68,25 @@ final class SettingsRoutes
 
         return [
             self::build(
-                Route::get($prefix),
+                new Get($prefix),
                 [...$all, ...self::normalizeList($middlewares['list'] ?? [])],
                 ListAction::class,
                 self::name($names, 'list', self::LIST),
             ),
             self::build(
-                Route::get($prefix . '/{key}/edit'),
+                new Get($prefix . '/{key}/edit'),
                 [...$all, ...self::normalizeList($middlewares['edit'] ?? [])],
                 EditAction::class,
                 self::name($names, 'edit', self::EDIT),
             ),
             self::build(
-                Route::post($prefix . '/{key}'),
+                new Post($prefix . '/{key}'),
                 [...$all, ...$bp, ...self::normalizeList($middlewares['update'] ?? [])],
                 UpdateAction::class,
                 self::name($names, 'update', self::UPDATE),
             ),
             self::build(
-                Route::post($prefix . '/{key}/reset'),
+                new Post($prefix . '/{key}/reset'),
                 [...$all, ...$bp, ...self::normalizeList($middlewares['reset'] ?? [])],
                 ResetAction::class,
                 self::name($names, 'reset', self::RESET),

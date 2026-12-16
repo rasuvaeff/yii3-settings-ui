@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Migrate `SettingsRoutes` from the `Yiisoft\Router\Route::get()`/`Route::post()` static
+  factories deprecated in `yiisoft/router` 4.1.0 to `new \Yiisoft\Router\Route\Get()` /
+  `new \Yiisoft\Router\Route\Post()`. Behavior is identical (same paths, handlers, names,
+  middleware order); `yiisoft/router` is now required at `^4.1`, where the replacement
+  classes exist.
+
 ## 2.0.1 — 2026-11-23
 
 - Require `yiisoft/validator` ^2.6.2 for the fix to [GHSA-c4w6-v59v-38v5](https://github.com/yiisoft/validator/security/advisories/GHSA-c4w6-v59v-38v5).
