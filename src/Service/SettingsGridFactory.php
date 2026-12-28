@@ -41,11 +41,12 @@ final readonly class SettingsGridFactory
     }
 
     /**
-     * @return list<DataColumn>
+     * @return list<DataColumn<SettingPresenter>>
      */
     private function columns(): array
     {
-        return [
+        /** @var list<DataColumn<SettingPresenter>> $columns */
+        $columns = [
             new DataColumn(property: 'group', header: 'Group'),
             new DataColumn(
                 header: 'Key',
@@ -76,5 +77,7 @@ final readonly class SettingsGridFactory
                 encodeContent: false,
             ),
         ];
+
+        return $columns;
     }
 }
